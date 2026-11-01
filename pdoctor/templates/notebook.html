@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Notebook{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+    <div><h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0">Notebook</h1>
+    <p class="muted" style="margin:6px 0 0;max-width:64ch">The full analysis behind the app: data cleaning, exploration, the six models, evaluation and genetic-algorithm tuning. Run it yourself in Jupyter.</p></div>
+    <div class="btn-row"><a class="btn btn-dark" href="{{ url_for('static', filename='notebook/Pdoctor_Model_Training.ipynb') }}" download>Download .ipynb</a>{% if available %}<a class="btn btn-ghost" href="{{ url_for('static', filename='notebook/pdoctor_notebook.html') }}" target="_blank" rel="noopener">Open full page</a>{% endif %}</div>
+  </div>
+  {% if available %}<iframe class="nb" src="{{ url_for('static', filename='notebook/pdoctor_notebook.html') }}" title="Pdoctor training notebook"></iframe>
+  {% else %}<div class="card empty"><h3>Notebook preview not built yet</h3><p style="margin-inline:auto">Run <code>python tools/build_notebook.py</code> to create and execute it.</p></div>{% endif %}
+</div></section>
+{% endblock %}

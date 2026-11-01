@@ -1,0 +1,1639 @@
+{
+  "trained_at": "2026-10-28 23:22",
+  "synthetic_data": false,
+  "dataset": {
+    "rows_raw": 374,
+    "columns": 13,
+    "missing_values": 0,
+    "duplicates_removed": 0,
+    "rows_clean": 374,
+    "train_rows": 299,
+    "test_rows": 75,
+    "class_counts": {
+      "None": 219,
+      "Sleep Apnea": 78,
+      "Insomnia": 77
+    },
+    "kept_duplicates": true
+  },
+  "classes": [
+    "Insomnia",
+    "None",
+    "Sleep Apnea"
+  ],
+  "best": "KNN",
+  "proposed": "Voting Classifier",
+  "features_used": [
+    "Occupation",
+    "Systolic",
+    "BMI Category",
+    "Diastolic"
+  ],
+  "features_dropped": [
+    "Gender",
+    "Age",
+    "Sleep Duration",
+    "Quality of Sleep",
+    "Physical Activity Level",
+    "Stress Level",
+    "Heart Rate",
+    "Daily Steps"
+  ],
+  "feature_selection": {
+    "curve": [
+      {
+        "k": 4,
+        "mean": 0.8935913003620198,
+        "se": 0.008288998143588761
+      },
+      {
+        "k": 5,
+        "mean": 0.8874208211386005,
+        "se": 0.010118020141062346
+      },
+      {
+        "k": 6,
+        "mean": 0.8827070381876935,
+        "se": 0.008665639551115975
+      },
+      {
+        "k": 7,
+        "mean": 0.8829887432339374,
+        "se": 0.008602198175591984
+      },
+      {
+        "k": 8,
+        "mean": 0.877842588797928,
+        "se": 0.009259670268824724
+      },
+      {
+        "k": 9,
+        "mean": 0.8762044895215826,
+        "se": 0.010346597091731503
+      },
+      {
+        "k": 10,
+        "mean": 0.8762044895215826,
+        "se": 0.010346597091731503
+      },
+      {
+        "k": 11,
+        "mean": 0.879384336075131,
+        "se": 0.009130699019815126
+      },
+      {
+        "k": 12,
+        "mean": 0.8811363325041504,
+        "se": 0.01073965234024261
+      }
+    ],
+    "chosen_k": 4,
+    "ranking": [
+      {
+        "feature": "Occupation",
+        "rank": 1,
+        "importance": 0.14016761128959934,
+        "selected": true
+      },
+      {
+        "feature": "Systolic",
+        "rank": 2,
+        "importance": 0.13823914127625483,
+        "selected": true
+      },
+      {
+        "feature": "BMI Category",
+        "rank": 3,
+        "importance": 0.16386871177837278,
+        "selected": true
+      },
+      {
+        "feature": "Diastolic",
+        "rank": 4,
+        "importance": 0.13845487096755324,
+        "selected": true
+      },
+      {
+        "feature": "Age",
+        "rank": 5,
+        "importance": 0.10211196146577849,
+        "selected": false
+      },
+      {
+        "feature": "Sleep Duration",
+        "rank": 6,
+        "importance": 0.110809955478253,
+        "selected": false
+      },
+      {
+        "feature": "Physical Activity Level",
+        "rank": 7,
+        "importance": 0.05908690814100209,
+        "selected": false
+      },
+      {
+        "feature": "Daily Steps",
+        "rank": 8,
+        "importance": 0.04717213722557097,
+        "selected": false
+      },
+      {
+        "feature": "Heart Rate",
+        "rank": 9,
+        "importance": 0.042051276414029996,
+        "selected": false
+      },
+      {
+        "feature": "Stress Level",
+        "rank": 10,
+        "importance": 0.02869409235020364,
+        "selected": false
+      },
+      {
+        "feature": "Quality of Sleep",
+        "rank": 11,
+        "importance": 0.021269719173951287,
+        "selected": false
+      },
+      {
+        "feature": "Gender",
+        "rank": 12,
+        "importance": 0.00807361443943048,
+        "selected": false
+      }
+    ]
+  },
+  "occupations": [
+    "Accountant",
+    "Doctor",
+    "Engineer",
+    "Lawyer",
+    "Manager",
+    "Nurse",
+    "Sales Representative",
+    "Salesperson",
+    "Scientist",
+    "Software Engineer",
+    "Teacher"
+  ],
+  "reference": {
+    "Age": 43,
+    "Sleep Duration": 7.2,
+    "Quality of Sleep": 7,
+    "Physical Activity Level": 60,
+    "Stress Level": 5,
+    "Systolic": 130,
+    "Diastolic": 85,
+    "Heart Rate": 70,
+    "Daily Steps": 7000,
+    "Gender": "Male",
+    "Occupation": "Nurse",
+    "BMI Category": "Normal"
+  },
+  "profile": {
+    "class_means": {
+      "Age": {
+        "Insomnia": 43.51948051948052,
+        "None": 39.0365296803653,
+        "Sleep Apnea": 49.705128205128204
+      },
+      "Sleep Duration": {
+        "Insomnia": 6.58961038961039,
+        "None": 7.358447488584476,
+        "Sleep Apnea": 7.032051282051284
+      },
+      "Quality of Sleep": {
+        "Insomnia": 6.532467532467533,
+        "None": 7.6255707762557075,
+        "Sleep Apnea": 7.205128205128205
+      },
+      "Physical Activity Level": {
+        "Insomnia": 46.81818181818182,
+        "None": 57.949771689497716,
+        "Sleep Apnea": 74.7948717948718
+      },
+      "Stress Level": {
+        "Insomnia": 5.87012987012987,
+        "None": 5.114155251141552,
+        "Sleep Apnea": 5.666666666666667
+      },
+      "Systolic": {
+        "Insomnia": 132.03896103896105,
+        "None": 124.04566210045662,
+        "Sleep Apnea": 137.76923076923077
+      },
+      "Diastolic": {
+        "Insomnia": 86.85714285714286,
+        "None": 81.0,
+        "Sleep Apnea": 92.71794871794872
+      },
+      "Heart Rate": {
+        "Insomnia": 70.46753246753246,
+        "None": 69.01826484018265,
+        "Sleep Apnea": 73.08974358974359
+      },
+      "Daily Steps": {
+        "Insomnia": 5901.298701298701,
+        "None": 6852.96803652968,
+        "Sleep Apnea": 7619.2307692307695
+      },
+      "Gender": {
+        "Insomnia": 0.5324675324675324,
+        "None": 0.6255707762557078,
+        "Sleep Apnea": 0.14102564102564102
+      }
+    },
+    "histograms": {
+      "Age": {
+        "edges": [
+          27.0,
+          30.2,
+          33.4,
+          36.6,
+          39.8,
+          43.0,
+          46.2,
+          49.400000000000006,
+          52.6,
+          55.8,
+          59.0
+        ],
+        "counts": {
+          "Insomnia": [
+            4,
+            1,
+            2,
+            2,
+            2,
+            56,
+            2,
+            7,
+            1,
+            0
+          ],
+          "None": [
+            23,
+            46,
+            19,
+            51,
+            21,
+            20,
+            1,
+            10,
+            23,
+            5
+          ],
+          "Sleep Apnea": [
+            5,
+            1,
+            5,
+            2,
+            2,
+            2,
+            11,
+            20,
+            2,
+            28
+          ]
+        }
+      },
+      "Sleep Duration": {
+        "edges": [
+          5.8,
+          6.07,
+          6.34,
+          6.609999999999999,
+          6.88,
+          7.15,
+          7.42,
+          7.6899999999999995,
+          7.96,
+          8.23,
+          8.5
+        ],
+        "counts": {
+          "Insomnia": [
+            2,
+            14,
+            47,
+            6,
+            0,
+            4,
+            1,
+            2,
+            0,
+            1
+          ],
+          "None": [
+            17,
+            20,
+            4,
+            2,
+            21,
+            48,
+            14,
+            55,
+            7,
+            31
+          ],
+          "Sleep Apnea": [
+            18,
+            16,
+            4,
+            2,
+            1,
+            3,
+            0,
+            2,
+            32,
+            0
+          ]
+        }
+      },
+      "Quality of Sleep": {
+        "edges": [
+          4.0,
+          4.833333333333333,
+          5.666666666666667,
+          6.5,
+          7.333333333333334,
+          8.166666666666668,
+          9.0
+        ],
+        "counts": {
+          "Insomnia": [
+            1,
+            4,
+            32,
+            34,
+            5,
+            1
+          ],
+          "None": [
+            0,
+            0,
+            40,
+            40,
+            101,
+            38
+          ],
+          "Sleep Apnea": [
+            4,
+            3,
+            33,
+            3,
+            3,
+            32
+          ]
+        }
+      },
+      "Physical Activity Level": {
+        "edges": [
+          30.0,
+          36.0,
+          42.0,
+          48.0,
+          54.0,
+          60.0,
+          66.0,
+          72.0,
+          78.0,
+          84.0,
+          90.0
+        ],
+        "counts": {
+          "Insomnia": [
+            7,
+            3,
+            59,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "None": [
+            60,
+            2,
+            9,
+            4,
+            6,
+            64,
+            3,
+            36,
+            2,
+            33
+          ],
+          "Sleep Apnea": [
+            7,
+            1,
+            3,
+            0,
+            0,
+            4,
+            0,
+            31,
+            0,
+            32
+          ]
+        }
+      },
+      "Stress Level": {
+        "edges": [
+          3.0,
+          3.8333333333333335,
+          4.666666666666667,
+          5.5,
+          6.333333333333334,
+          7.166666666666667,
+          8.0
+        ],
+        "counts": {
+          "Insomnia": [
+            1,
+            24,
+            6,
+            2,
+            41,
+            3
+          ],
+          "None": [
+            40,
+            43,
+            57,
+            43,
+            3,
+            33
+          ],
+          "Sleep Apnea": [
+            30,
+            3,
+            4,
+            1,
+            6,
+            34
+          ]
+        }
+      },
+      "Systolic": {
+        "edges": [
+          115.0,
+          117.7,
+          120.4,
+          123.1,
+          125.8,
+          128.5,
+          131.2,
+          133.9,
+          136.6,
+          139.3,
+          142.0
+        ],
+        "counts": {
+          "Insomnia": [
+            1,
+            0,
+            0,
+            2,
+            0,
+            42,
+            2,
+            25,
+            0,
+            5
+          ],
+          "None": [
+            34,
+            48,
+            2,
+            67,
+            7,
+            54,
+            0,
+            2,
+            0,
+            5
+          ],
+          "Sleep Apnea": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            9,
+            1,
+            2,
+            2,
+            61
+          ]
+        }
+      },
+      "Diastolic": {
+        "edges": [
+          75.0,
+          77.0,
+          79.0,
+          81.0,
+          83.0,
+          85.0,
+          87.0,
+          89.0,
+          91.0,
+          93.0,
+          95.0
+        ],
+        "counts": {
+          "Insomnia": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            41,
+            2,
+            27,
+            2,
+            1
+          ],
+          "None": [
+            35,
+            4,
+            108,
+            4,
+            4,
+            57,
+            0,
+            2,
+            0,
+            5
+          ],
+          "Sleep Apnea": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            8,
+            3,
+            2,
+            2,
+            59
+          ]
+        }
+      },
+      "Heart Rate": {
+        "edges": [
+          65.0,
+          67.1,
+          69.2,
+          71.3,
+          73.4,
+          75.5,
+          77.6,
+          79.7,
+          81.8,
+          83.9,
+          86.0
+        ],
+        "counts": {
+          "Insomnia": [
+            26,
+            2,
+            3,
+            36,
+            2,
+            0,
+            2,
+            2,
+            3,
+            1
+          ],
+          "None": [
+            43,
+            64,
+            70,
+            32,
+            6,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Sleep Apnea": [
+            0,
+            30,
+            3,
+            3,
+            30,
+            0,
+            3,
+            3,
+            0,
+            6
+          ]
+        }
+      },
+      "Daily Steps": {
+        "edges": [
+          3000.0,
+          3700.0,
+          4400.0,
+          5100.0,
+          5800.0,
+          6500.0,
+          7200.0,
+          7900.0,
+          8600.0,
+          9300.0,
+          10000.0
+        ],
+        "counts": {
+          "Insomnia": [
+            4,
+            3,
+            4,
+            0,
+            60,
+            1,
+            0,
+            4,
+            0,
+            1
+          ],
+          "None": [
+            0,
+            2,
+            61,
+            6,
+            8,
+            39,
+            4,
+            93,
+            0,
+            6
+          ],
+          "Sleep Apnea": [
+            4,
+            4,
+            5,
+            2,
+            1,
+            29,
+            0,
+            4,
+            0,
+            29
+          ]
+        }
+      }
+    },
+    "occupations": {
+      "Accountant": {
+        "Insomnia": 7,
+        "None": 30,
+        "Sleep Apnea": 0
+      },
+      "Doctor": {
+        "Insomnia": 3,
+        "None": 64,
+        "Sleep Apnea": 4
+      },
+      "Engineer": {
+        "Insomnia": 5,
+        "None": 57,
+        "Sleep Apnea": 1
+      },
+      "Lawyer": {
+        "Insomnia": 2,
+        "None": 42,
+        "Sleep Apnea": 3
+      },
+      "Manager": {
+        "Insomnia": 0,
+        "None": 1,
+        "Sleep Apnea": 0
+      },
+      "Nurse": {
+        "Insomnia": 3,
+        "None": 9,
+        "Sleep Apnea": 61
+      },
+      "Sales Representative": {
+        "Insomnia": 0,
+        "None": 0,
+        "Sleep Apnea": 2
+      },
+      "Salesperson": {
+        "Insomnia": 29,
+        "None": 2,
+        "Sleep Apnea": 1
+      },
+      "Scientist": {
+        "Insomnia": 0,
+        "None": 2,
+        "Sleep Apnea": 2
+      },
+      "Software Engineer": {
+        "Insomnia": 1,
+        "None": 3,
+        "Sleep Apnea": 0
+      },
+      "Teacher": {
+        "Insomnia": 27,
+        "None": 9,
+        "Sleep Apnea": 4
+      }
+    },
+    "bmi": {
+      "Normal": {
+        "Insomnia": 9,
+        "None": 200,
+        "Sleep Apnea": 7
+      },
+      "Overweight": {
+        "Insomnia": 64,
+        "None": 19,
+        "Sleep Apnea": 65
+      },
+      "Obese": {
+        "Insomnia": 4,
+        "None": 0,
+        "Sleep Apnea": 6
+      }
+    }
+  },
+  "feature_importance": {
+    "Gender": 0.0,
+    "Age": 0.0,
+    "Occupation": 0.09154490795645429,
+    "Sleep Duration": 0.0,
+    "Quality of Sleep": 0.0,
+    "Physical Activity Level": 0.0,
+    "Stress Level": 0.0,
+    "BMI Category": 0.17718899044576938,
+    "Systolic": 0.0903696034723296,
+    "Diastolic": 0.11310123471249962,
+    "Heart Rate": 0.0,
+    "Daily Steps": 0.0
+  },
+  "ga_settings": {
+    "population": 12,
+    "generations": 6,
+    "elite_fraction": 0.2,
+    "crossover_rate": 0.8,
+    "mutation_rate_per_gene": 0.25,
+    "selection": "tournament (k=3)",
+    "fitness": "3-fold CV weighted F1"
+  },
+  "models": {
+    "SVM": {
+      "strategy": "ga",
+      "params": {
+        "C": 69.85343,
+        "gamma": 0.14462,
+        "kernel": "rbf"
+      },
+      "tuning": {
+        "baseline": {
+          "cv": 0.8858901308560275,
+          "test_f1": 0.9325911094631895,
+          "test_accuracy": 0.9333333333333333,
+          "params": {}
+        },
+        "grid": {
+          "cv": 0.8923787045546602,
+          "test_f1": 0.9317032392894462,
+          "test_accuracy": 0.9333333333333333,
+          "params": {
+            "C": 10,
+            "kernel": "rbf"
+          }
+        },
+        "ga": {
+          "cv": 0.8956919573330392,
+          "test_f1": 0.9216449566937189,
+          "test_accuracy": 0.92,
+          "params": {
+            "C": 69.85343,
+            "gamma": 0.14462,
+            "kernel": "rbf"
+          },
+          "history": [
+            {
+              "generation": 1,
+              "best": 0.8923787045546602,
+              "mean": 0.7691152873636992
+            },
+            {
+              "generation": 2,
+              "best": 0.8923787045546602,
+              "mean": 0.885525675571313
+            },
+            {
+              "generation": 3,
+              "best": 0.8923787045546602,
+              "mean": 0.8469726524026405
+            },
+            {
+              "generation": 4,
+              "best": 0.8923787045546602,
+              "mean": 0.8915521954838322
+            },
+            {
+              "generation": 5,
+              "best": 0.8956805030271903,
+              "mean": 0.8926478583750165
+            },
+            {
+              "generation": 6,
+              "best": 0.8956919573330392,
+              "mean": 0.8656262525653116
+            }
+          ],
+          "evaluations": 39
+        }
+      },
+      "accuracy": 0.92,
+      "accuracy_ci": [
+        0.8362501593344202,
+        0.9628203821056319
+      ],
+      "precision": 0.9271111111111111,
+      "recall": 0.92,
+      "f1": 0.9216449566937189,
+      "auc": 0.997532956685499,
+      "sensitivity": 0.9001262626262626,
+      "specificity": 0.9664783427495292,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.7777777777777778,
+          "recall": 0.9333333333333333,
+          "f1": 0.8484848484848485,
+          "specificity": 0.9333333333333333,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 0.9545454545454546,
+          "f1": 0.9767441860465116,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549,
+          "specificity": 0.9661016949152542,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          1,
+          42,
+          1
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.9163879598662207,
+      "cv_mean": 0.8971822024821188,
+      "cv_std": 0.02913012193463184,
+      "cv_scores": [
+        0.897895622895623,
+        0.9165056360708536,
+        0.8990115198810851,
+        0.9330745341614908,
+        0.863212710205977,
+        0.9333333333333333,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8677294685990339,
+        0.8635224760501106
+      ],
+      "ttest_vs_default": {
+        "t": 1.5161585424153647,
+        "p": 0.16378554001113338,
+        "mean_diff": 0.008489096106273953
+      }
+    },
+    "KNN": {
+      "strategy": "grid",
+      "params": {
+        "n_neighbors": 9,
+        "weights": "distance"
+      },
+      "tuning": {
+        "baseline": {
+          "cv": 0.8816352169673828,
+          "test_f1": 0.9193804713804714,
+          "test_accuracy": 0.92,
+          "params": {}
+        },
+        "grid": {
+          "cv": 0.8955402307518253,
+          "test_f1": 0.9465555555555557,
+          "test_accuracy": 0.9466666666666667,
+          "params": {
+            "n_neighbors": 9,
+            "weights": "distance"
+          }
+        },
+        "ga": {
+          "cv": 0.8923787045546602,
+          "test_f1": 0.9333333333333333,
+          "test_accuracy": 0.9333333333333333,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "distance",
+            "p": 2
+          },
+          "history": [
+            {
+              "generation": 1,
+              "best": 0.8892066722013525,
+              "mean": 0.8746450315159849
+            },
+            {
+              "generation": 2,
+              "best": 0.8923787045546602,
+              "mean": 0.887414954189906
+            },
+            {
+              "generation": 3,
+              "best": 0.8923787045546602,
+              "mean": 0.8837887797222845
+            },
+            {
+              "generation": 4,
+              "best": 0.8923787045546602,
+              "mean": 0.8882418718963742
+            },
+            {
+              "generation": 5,
+              "best": 0.8923787045546602,
+              "mean": 0.8871475199506769
+            },
+            {
+              "generation": 6,
+              "best": 0.8923787045546602,
+              "mean": 0.891792151173273
+            }
+          ],
+          "evaluations": 28
+        }
+      },
+      "accuracy": 0.9466666666666667,
+      "accuracy_ci": [
+        0.8707382679518444,
+        0.9790669110399569
+      ],
+      "precision": 0.9494677871148459,
+      "recall": 0.9466666666666667,
+      "f1": 0.9465555555555557,
+      "auc": 0.9785009416195857,
+      "sensitivity": 0.9152777777777779,
+      "specificity": 0.9776836158192092,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8235294117647058,
+          "recall": 0.9333333333333333,
+          "f1": 0.875,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "specificity": 0.9830508474576272,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          44,
+          0
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.8988817565891573,
+      "cv_std": 0.02341950870432065,
+      "cv_scores": [
+        0.8803486924034869,
+        0.9165056360708536,
+        0.9163961352657004,
+        0.9172302737520129,
+        0.862597200843332,
+        0.9165056360708536,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8846376811594203,
+        0.8970595867022325
+      ],
+      "ttest_vs_default": {
+        "t": 1.7576020475598326,
+        "p": 0.11268707996784201,
+        "mean_diff": 0.009876638697672347
+      }
+    },
+    "Decision Tree": {
+      "strategy": "baseline",
+      "params": {},
+      "tuning": {
+        "baseline": {
+          "cv": 0.8889048969388537,
+          "test_f1": 0.9209986404647139,
+          "test_accuracy": 0.92,
+          "params": {}
+        },
+        "grid": {
+          "cv": 0.8889048969388537,
+          "test_f1": 0.9209986404647139,
+          "test_accuracy": 0.92,
+          "params": {
+            "max_depth": 5,
+            "min_samples_split": 2
+          }
+        },
+        "ga": {
+          "cv": 0.8889048969388537,
+          "test_f1": 0.9474690105927429,
+          "test_accuracy": 0.9466666666666667,
+          "params": {
+            "max_depth": 5,
+            "min_samples_split": 18,
+            "min_samples_leaf": 1,
+            "criterion": "gini"
+          },
+          "history": [
+            {
+              "generation": 1,
+              "best": 0.8889048969388537,
+              "mean": 0.8733157532622312
+            },
+            {
+              "generation": 2,
+              "best": 0.8889048969388537,
+              "mean": 0.881180511925388
+            },
+            {
+              "generation": 3,
+              "best": 0.8889048969388537,
+              "mean": 0.8851791163984909
+            },
+            {
+              "generation": 4,
+              "best": 0.8889048969388537,
+              "mean": 0.8782315393728556
+            },
+            {
+              "generation": 5,
+              "best": 0.8889048969388537,
+              "mean": 0.8862440039792617
+            },
+            {
+              "generation": 6,
+              "best": 0.8889048969388537,
+              "mean": 0.8866157785521743
+            }
+          ],
+          "evaluations": 44
+        }
+      },
+      "accuracy": 0.92,
+      "accuracy_ci": [
+        0.8362501593344202,
+        0.9628203821056319
+      ],
+      "precision": 0.9225,
+      "recall": 0.92,
+      "f1": 0.9209986404647139,
+      "auc": 0.9295888463641334,
+      "sensitivity": 0.8854797979797979,
+      "specificity": 0.9663841807909604,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8125,
+          "recall": 0.8666666666666667,
+          "f1": 0.8387096774193549,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 0.9772727272727273,
+          "f1": 0.9885057471264368,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.8125,
+          "recall": 0.8125,
+          "f1": 0.8125,
+          "specificity": 0.9491525423728814,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          2
+        ],
+        [
+          0,
+          43,
+          1
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.8970869344825465,
+      "cv_std": 0.022496404653702444,
+      "cv_scores": [
+        0.8820187793427229,
+        0.9165056360708536,
+        0.8990115198810851,
+        0.9172302737520129,
+        0.863212710205977,
+        0.9165056360708536,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8846376811594203,
+        0.8942103847188593
+      ]
+    },
+    "Random Forest": {
+      "strategy": "ga",
+      "params": {
+        "n_estimators": 73,
+        "max_depth": 9,
+        "min_samples_split": 3,
+        "max_features": "log2"
+      },
+      "tuning": {
+        "baseline": {
+          "cv": 0.8887648129305626,
+          "test_f1": 0.9465555555555557,
+          "test_accuracy": 0.9466666666666667,
+          "params": {}
+        },
+        "grid": {
+          "cv": 0.8889048969388537,
+          "test_f1": 0.9465555555555557,
+          "test_accuracy": 0.9466666666666667,
+          "params": {
+            "max_depth": null,
+            "n_estimators": 200
+          }
+        },
+        "ga": {
+          "cv": 0.8922181497172327,
+          "test_f1": 0.9465555555555557,
+          "test_accuracy": 0.9466666666666667,
+          "params": {
+            "n_estimators": 73,
+            "max_depth": 9,
+            "min_samples_split": 3,
+            "max_features": "log2"
+          },
+          "history": [
+            {
+              "generation": 1,
+              "best": 0.8922181497172327,
+              "mean": 0.8862892807631906
+            },
+            {
+              "generation": 2,
+              "best": 0.8922181497172327,
+              "mean": 0.8888805701243401
+            },
+            {
+              "generation": 3,
+              "best": 0.8922181497172327,
+              "mean": 0.888523228311571
+            },
+            {
+              "generation": 4,
+              "best": 0.8922181497172327,
+              "mean": 0.8902316784448536
+            },
+            {
+              "generation": 5,
+              "best": 0.8922181497172327,
+              "mean": 0.8902262527939423
+            },
+            {
+              "generation": 6,
+              "best": 0.8922181497172327,
+              "mean": 0.8902366824788834
+            }
+          ],
+          "evaluations": 41
+        }
+      },
+      "accuracy": 0.9466666666666667,
+      "accuracy_ci": [
+        0.8707382679518444,
+        0.9790669110399569
+      ],
+      "precision": 0.9494677871148459,
+      "recall": 0.9466666666666667,
+      "f1": 0.9465555555555557,
+      "auc": 0.9986553672316383,
+      "sensitivity": 0.9152777777777779,
+      "specificity": 0.9776836158192092,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8235294117647058,
+          "recall": 0.9333333333333333,
+          "f1": 0.875,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "specificity": 0.9830508474576272,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          44,
+          0
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.8935613543714938,
+      "cv_std": 0.026184612818858335,
+      "cv_scores": [
+        0.8820187793427229,
+        0.9165056360708536,
+        0.8990115198810851,
+        0.9172302737520129,
+        0.862597200843332,
+        0.9165056360708536,
+        0.8463572267920095,
+        0.9330745341614908,
+        0.8846376811594203,
+        0.8776750556411573
+      ],
+      "ttest_vs_default": {
+        "t": -0.3724941988306068,
+        "p": 0.7181454322245576,
+        "mean_diff": -2.9945990525970245e-05
+      }
+    },
+    "ANN-MLP": {
+      "strategy": "ga",
+      "params": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "alpha": 0.02801,
+        "learning_rate_init": 0.03078,
+        "activation": "tanh"
+      },
+      "tuning": {
+        "baseline": {
+          "cv": 0.8893624813741253,
+          "test_f1": 0.9329032258064516,
+          "test_accuracy": 0.9333333333333333,
+          "params": {}
+        },
+        "grid": {
+          "cv": 0.8924614889179004,
+          "test_f1": 0.9338481028303053,
+          "test_accuracy": 0.9333333333333333,
+          "params": {
+            "alpha": 0.0001,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ]
+          }
+        },
+        "ga": {
+          "cv": 0.8989057378313724,
+          "test_f1": 0.9465555555555557,
+          "test_accuracy": 0.9466666666666667,
+          "params": {
+            "hidden_layer_sizes": [
+              64,
+              32
+            ],
+            "alpha": 0.02801,
+            "learning_rate_init": 0.03078,
+            "activation": "tanh"
+          },
+          "history": [
+            {
+              "generation": 1,
+              "best": 0.8957155246553984,
+              "mean": 0.8865463299228492
+            },
+            {
+              "generation": 2,
+              "best": 0.8957155246553984,
+              "mean": 0.8885500487295812
+            },
+            {
+              "generation": 3,
+              "best": 0.8989057378313724,
+              "mean": 0.8904687339634454
+            },
+            {
+              "generation": 4,
+              "best": 0.8989057378313724,
+              "mean": 0.8946186814539206
+            },
+            {
+              "generation": 5,
+              "best": 0.8989057378313724,
+              "mean": 0.894298299465201
+            },
+            {
+              "generation": 6,
+              "best": 0.8989057378313724,
+              "mean": 0.8925504024356977
+            }
+          ],
+          "evaluations": 51
+        }
+      },
+      "accuracy": 0.9466666666666667,
+      "accuracy_ci": [
+        0.8707382679518444,
+        0.9790669110399569
+      ],
+      "precision": 0.9494677871148459,
+      "recall": 0.9466666666666667,
+      "f1": 0.9465555555555557,
+      "auc": 0.9925725047080979,
+      "sensitivity": 0.9152777777777779,
+      "specificity": 0.9776836158192092,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8235294117647058,
+          "recall": 0.9333333333333333,
+          "f1": 0.875,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "specificity": 0.9830508474576272,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          44,
+          0
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.895265533915917,
+      "cv_std": 0.023032455809889454,
+      "cv_scores": [
+        0.897895622895623,
+        0.9165056360708536,
+        0.9009393451422437,
+        0.8991143317230273,
+        0.863212710205977,
+        0.9165056360708536,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8645772946859902,
+        0.8963680387409201
+      ],
+      "ttest_vs_default": {
+        "t": 1.5201695549310543,
+        "p": 0.1627900221129618,
+        "mean_diff": 0.006890807187979764
+      }
+    },
+    "Voting Classifier": {
+      "strategy": "ensemble",
+      "params": {
+        "members": "Decision Tree + Bagging(Random Forest)",
+        "voting": "soft"
+      },
+      "accuracy": 0.92,
+      "accuracy_ci": [
+        0.8362501593344202,
+        0.9628203821056319
+      ],
+      "precision": 0.9225,
+      "recall": 0.92,
+      "f1": 0.9209986404647139,
+      "auc": 0.9957325800376647,
+      "sensitivity": 0.8854797979797979,
+      "specificity": 0.9663841807909604,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8125,
+          "recall": 0.8666666666666667,
+          "f1": 0.8387096774193549,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 0.9772727272727273,
+          "f1": 0.9885057471264368,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.8125,
+          "recall": 0.8125,
+          "f1": 0.8125,
+          "specificity": 0.9491525423728814,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          2
+        ],
+        [
+          0,
+          43,
+          1
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.8970869344825465,
+      "cv_std": 0.022496404653702444,
+      "cv_scores": [
+        0.8820187793427229,
+        0.9165056360708536,
+        0.8990115198810851,
+        0.9172302737520129,
+        0.863212710205977,
+        0.9165056360708536,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8846376811594203,
+        0.8942103847188593
+      ]
+    },
+    "Ensemble (All Models)": {
+      "strategy": "ensemble",
+      "params": {
+        "members": "SVM + KNN + DT + RF + ANN-MLP",
+        "voting": "soft"
+      },
+      "accuracy": 0.9466666666666667,
+      "accuracy_ci": [
+        0.8707382679518444,
+        0.9790669110399569
+      ],
+      "precision": 0.9494677871148459,
+      "recall": 0.9466666666666667,
+      "f1": 0.9465555555555557,
+      "auc": 0.9957325800376647,
+      "sensitivity": 0.9152777777777779,
+      "specificity": 0.9776836158192092,
+      "per_class": {
+        "Insomnia": {
+          "precision": 0.8235294117647058,
+          "recall": 0.9333333333333333,
+          "f1": 0.875,
+          "specificity": 0.95,
+          "support": 15
+        },
+        "None": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 44
+        },
+        "Sleep Apnea": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "specificity": 0.9830508474576272,
+          "support": 16
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          44,
+          0
+        ],
+        [
+          3,
+          0,
+          13
+        ]
+      ],
+      "train_accuracy": 0.919732441471572,
+      "cv_mean": 0.8955999958091672,
+      "cv_std": 0.02312015588372403,
+      "cv_scores": [
+        0.8820187793427229,
+        0.9165056360708536,
+        0.8990115198810851,
+        0.9172302737520129,
+        0.863212710205977,
+        0.9165056360708536,
+        0.8644621894621896,
+        0.9330745341614908,
+        0.8846376811594203,
+        0.8793409979850657
+      ]
+    }
+  },
+  "train_seconds": 122.8
+}

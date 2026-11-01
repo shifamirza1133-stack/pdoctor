@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Batch prediction{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Batch prediction</h1>
+  <p class="lead">Screen many people at once. Upload a CSV, get a prediction and confidence for every row, and download the results.</p>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="dropzone"><p style="margin:0 auto 10px"><strong>Drop a CSV file here</strong> or choose one</p>
+        <input type="file" name="file" accept=".csv,text/csv" required aria-label="CSV file" style="max-width:360px;margin:0 auto"><p id="fileName" class="small muted" style="margin:8px auto 0"></p></div>
+      <div class="btn-row" style="margin-top:16px"><button class="btn btn-primary">Predict all rows</button><a class="btn btn-ghost" href="{{ url_for('batch_template') }}">Download template</a></div>
+    </form>
+    <details class="adv" style="margin-top:18px"><summary>Required columns</summary>
+      <p class="small muted" style="margin:10px 0 0">{{ cols|join(', ') }}. A single <code>Blood Pressure</code> column such as <code>126/83</code> works instead of Systolic and Diastolic, so the Kaggle file can be uploaded as it is. Up to 500 rows.</p></details>
+  </div>
+  {% if rows is not none %}
+  <div class="card" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3 style="margin:0">{{ rows|length }} row{{ '' if rows|length == 1 else 's' }} predicted{% if n_skipped %}, {{ n_skipped }} skipped{% endif %}</h3>
+      <a class="btn btn-dark btn-sm" href="{{ url_for('batch_results') }}">Download results CSV</a></div>
+    {% if skipped %}<div class="notice" style="margin-top:14px"><strong>Skipped rows</strong><ul style="margin:6px 0 0;padding-left:1.2em">{% for s in skipped %}<li>{{ s }}</li>{% endfor %}</ul>{% if n_skipped > skipped|length %}<p class="small" style="margin:6px 0 0">...and {{ n_skipped - skipped|length }} more.</p>{% endif %}</div>{% endif %}
+    <div class="table-wrap" style="margin-top:14px;max-height:480px;overflow:auto"><table data-sortable><thead><tr><th><button>Row</button></th><th><button>Prediction</button></th><th class="r"><button>Confidence</button></th><th>Age</th><th>Occupation</th><th>Sleep h</th><th>Stress</th><th>BMI</th><th>BP</th></tr></thead><tbody>
+      {% for r in rows %}<tr><td class="num">{{ r.row }}</td><td>{% with label=r.Prediction %}{% include "partials/badge.html" %}{% endwith %}</td><td class="r num">{{ '%.0f%%'|format(r.Confidence*100) }}</td><td class="num">{{ r.Age }}</td><td>{{ r.Occupation }}</td><td class="num">{{ r['Sleep Duration'] }}</td><td class="num">{{ r['Stress Level'] }}</td><td>{{ r['BMI Category'] }}</td><td class="num">{{ r.Systolic }}/{{ r.Diastolic }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>{% endif %}
+</div></section>
+{% endblock %}

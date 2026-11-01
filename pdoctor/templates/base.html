@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pdoctor{% endblock %} | Pdoctor</title>
+  <meta name="description" content="Pdoctor screens lifestyle and health details for insomnia and sleep apnea patterns using machine learning.">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script>try{var t=localStorage.getItem('pdoctor-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% set ep = request.endpoint %}
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('home') }}" aria-label="Pdoctor home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#151a3b"/><path d="M21.5 20.2A8 8 0 0 1 12 10.5a8 8 0 1 0 9.5 9.7z" fill="#1fa593"/><circle cx="22" cy="9.5" r="1.6" fill="#ece9fd"/></svg>
+      <span>Pdoctor<span class="dot">.</span></span>
+    </a>
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('home') }}" {% if ep=='home' %}aria-current="page"{% endif %}>Home</a></li>
+      {% if user %}
+      <li><a href="{{ url_for('dashboard') }}" {% if ep=='dashboard' %}aria-current="page"{% endif %}>Dashboard</a></li>
+      <li><a href="{{ url_for('predict') }}" {% if ep in ('predict','result') %}aria-current="page"{% endif %}>Prediction</a></li>
+      <li><a href="{{ url_for('batch') }}" {% if ep=='batch' %}aria-current="page"{% endif %}>Batch</a></li>
+      <li><a href="{{ url_for('history') }}" {% if ep=='history' %}aria-current="page"{% endif %}>History</a></li>
+      <li><a href="{{ url_for('analytics') }}" {% if ep=='analytics' %}aria-current="page"{% endif %}>Graph</a></li>
+      <li><a href="{{ url_for('notebook') }}" {% if ep=='notebook' %}aria-current="page"{% endif %}>Notebook</a></li>
+      {% endif %}
+      <li><a href="{{ url_for('about') }}" {% if ep=='about' %}aria-current="page"{% endif %}>About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      {% if user %}
+        <a class="who" href="{{ url_for('profile') }}">{{ user['full_name'].split()[0] }}</a>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-sm">Log out</button></form>
+      {% else %}
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('login') }}">Log in</a>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+  <div class="flash-wrap" role="status" aria-live="polite">
+    {% for cat, m in msgs %}<div class="flash {{ cat }}"><span>{{ m }}</span><button type="button" aria-label="Dismiss">&times;</button></div>{% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Not a medical diagnosis.</strong> {{ disclaimer }}</p>
+    <p>Pdoctor &middot; Sleep disorder classification &middot; &copy; {{ year }}</p>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="section" style="padding-bottom:24px"><div class="wrap">
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Hello, {{ user['full_name'].split()[0] }}.</h1>
+  <p class="lead">{% if total %}You have completed {{ total }} assessment{{ '' if total == 1 else 's' }}. Ready for another?{% else %}Welcome to Pdoctor. Start with your first assessment, it takes about a minute.{% endif %}</p>
+  <div class="btn-row"><a class="btn btn-primary" href="{{ url_for('predict') }}">New assessment</a><a class="btn btn-ghost" href="{{ url_for('batch') }}">Upload a CSV</a><a class="btn btn-ghost" href="{{ url_for('analytics') }}">View model charts</a></div>
+</div></section>
+
+<section class="wrap" style="padding-bottom:20px">
+  <div class="grid g3">
+    <div class="card stat"><b class="num">{{ total }}</b><span>Assessments completed</span></div>
+    <div class="card stat"><b class="num">{{ ('%.0f%%'|format(avg*100)) if avg is not none else '-' }}</b><span>Average model confidence</span></div>
+    <div class="card">
+      <span class="muted small" style="font-weight:600">Your results by outcome</span>
+      {% for c in counts %}<div class="prob-row" style="grid-template-columns:100px 1fr 28px;margin:8px 0"><span>{{ c }}</span><div class="bar {{ c|replace(' ','-') }}"><i data-w="{{ (counts[c]/total*100) if total else 0 }}%"></i></div><span class="num">{{ counts[c] }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" style="padding-top:20px">
+  <div class="grid dash-grid">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Recent assessments</h3>{% if total %}<a href="{{ url_for('history') }}" class="small">See all</a>{% endif %}</div>
+      {% if rows %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Outcome</th><th class="r">Confidence</th><th></th></tr></thead><tbody>
+        {% for r in rows %}<tr><td class="num">{{ r.created_at[:16] }}</td><td>{% with label=r.label %}{% include "partials/badge.html" %}{% endwith %}</td><td class="r num">{{ '%.0f%%'|format(r.confidence*100) }}</td><td class="r"><a href="{{ url_for('result', pid=r.id) }}">Open</a></td></tr>{% endfor %}
+      </tbody></table></div>
+      {% else %}<div class="empty"><h3>No assessments yet</h3><p style="margin-inline:auto">Your results will appear here after your first assessment.</p><a class="btn btn-primary btn-sm" href="{{ url_for('predict') }}">Start now</a></div>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Model ranking</h3><p class="muted small">By F1-score on the held-out test set.</p>
+      {% for n, m in ranked %}<div class="prob-row" style="grid-template-columns:1fr 54px;margin:9px 0"><div><div style="margin-bottom:4px;font-size:.88rem">{{ n }}{% if n == best_name %} <span class="badge b-None">in use</span>{% endif %}</div><div class="bar"><i data-w="{{ m.f1*100 }}%"></i></div></div><span class="num">{{ '%.3f'|format(m.f1) }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

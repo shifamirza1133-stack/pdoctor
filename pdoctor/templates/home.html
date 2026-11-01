@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Sleep disorder screening{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>Find out what your sleep habits are telling you.</h1>
+      <p class="lead">Enter twelve everyday health and lifestyle details. Pdoctor compares several machine-learning models and tells you whether your pattern looks like healthy sleep, insomnia or sleep apnea, with the reasons behind it.</p>
+      <div class="btn-row">
+        {% if user %}<a class="btn btn-primary" href="{{ url_for('predict') }}">Start an assessment</a><a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Open dashboard</a>
+        {% else %}<a class="btn btn-primary" href="{{ url_for('register') }}">Create a free account</a><a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>{% endif %}
+      </div>
+      <dl class="facts">
+        <div><dt>Models compared</dt><dd class="num">{{ meta.models|length }}</dd></div>
+        <div><dt>Records studied</dt><dd class="num">{{ meta.dataset.rows_clean }}</dd></div>
+        <div><dt>Held-out accuracy</dt><dd class="num">{{ '%.1f'|format(best.accuracy*100) }}%</dd></div>
+        <div><dt>Inputs needed</dt><dd class="num">12</dd></div>
+      </dl>
+    </div>
+    <figure class="hypno">
+      <header><b>One night, as a clinician sees it</b><span>Sleep stages over 8 hours</span></header>
+      <svg viewBox="0 0 540 262" role="img" aria-label="Hypnogram: sleep stages across an eight hour night, cycling between light sleep, deep sleep and REM"><line class="grid-l" x1="74" x2="494" y1="44" y2="44"/><text class="stage" x="0" y="48">Awake</text><line class="grid-l" x1="74" x2="494" y1="88" y2="88"/><text class="stage" x="0" y="92">REM</text><line class="grid-l" x1="74" x2="494" y1="132" y2="132"/><text class="stage" x="0" y="136">N1</text><line class="grid-l" x1="74" x2="494" y1="176" y2="176"/><text class="stage" x="0" y="180">N2</text><line class="grid-l" x1="74" x2="494" y1="220" y2="220"/><text class="stage" x="0" y="224">N3</text><text class="axis" x="74" y="252" text-anchor="middle">0h</text><text class="axis" x="179" y="252" text-anchor="middle">2h</text><text class="axis" x="284" y="252" text-anchor="middle">4h</text><text class="axis" x="389" y="252" text-anchor="middle">6h</text><text class="axis" x="494" y="252" text-anchor="middle">8h</text><rect class="rem" x="163.2" y="82" width="15.8" height="12" rx="6" style="animation-delay:2.5s"/><rect class="rem" x="247.2" y="82" width="23.6" height="12" rx="6" style="animation-delay:2.8s"/><rect class="rem" x="336.5" y="82" width="36.8" height="12" rx="6" style="animation-delay:3.1s"/><rect class="rem" x="412.6" y="82" width="44.6" height="12" rx="6" style="animation-delay:3.4s"/><path class="trace" d="M74.0 44H87.1V132H97.6V176H113.4V220H150.1V176H163.2V88H179.0V176H194.8V220H228.9V176H247.2V88H270.9V176H294.5V220H320.8V176H336.5V88H373.2V176H389.0V132H396.9V44H404.8V132H412.6V88H457.2V176H470.4V132H478.2V44H494.0V44H494.0"/></svg>
+      <figcaption>Healthy sleep cycles between light, deep and REM stages about every 90 minutes. Disorders such as insomnia and sleep apnea disturb this pattern.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How an assessment works</h2>
+    <ol class="steps">
+      <li><h3>Share your details</h3><p>Age, sleep hours, stress, blood pressure, activity and a few more. It takes about a minute, and you can start from a sample profile.</p></li>
+      <li><h3>Models vote</h3><p>Support Vector Machine, K-Nearest Neighbours, Decision Tree, Random Forest, a neural network and two voting ensembles each give their view.</p></li>
+      <li><h3>Read your result</h3><p>See the likelihood of each outcome, which inputs mattered most, practical advice, and a PDF report to take to your doctor.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <h2>What Pdoctor looks for</h2>
+    <div class="grid g3">
+      <article class="card cond"><h3>No sleep disorder</h3><p>Sleep length, stress, blood pressure and activity all sit in a healthy range.</p></article>
+      <article class="card cond insomnia"><h3>Insomnia</h3><p>Trouble falling or staying asleep. Typically shows up as short sleep, poor sleep quality and high stress.</p></article>
+      <article class="card cond apnea"><h3>Sleep apnea</h3><p>Breathing repeatedly stops during sleep. Often linked to higher body weight and raised blood pressure.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Model scoreboard</h2><a href="{{ url_for('analytics') }}">Explore all charts</a></div>
+      <p class="muted small">Weighted scores on a held-out 20% test set.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Model</th><th class="r">Accuracy</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1-score</th></tr></thead>
+        <tbody>{% for n, m in meta.models.items() %}<tr class="{{ 'best' if n == meta.best }}"><td>{{ n }}{% if n == meta.best %} <span class="badge b-None">recommended</span>{% endif %}</td>
+          <td class="r num">{{ '%.3f'|format(m.accuracy) }}</td><td class="r num">{{ '%.3f'|format(m.precision) }}</td><td class="r num">{{ '%.3f'|format(m.recall) }}</td><td class="r num">{{ '%.3f'|format(m.f1) }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div style="margin-top:16px">{% include "partials/data_note.html" %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

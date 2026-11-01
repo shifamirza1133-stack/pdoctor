@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-side">
+    <h2>Welcome back to Pdoctor.</h2>
+    <p>Pick up where you left off: your assessments, charts and reports are waiting.</p>
+    <ul><li>Results explained in plain language</li><li>Seven models compared side by side</li><li>Downloadable PDF reports</li></ul>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <h1>Log in</h1>
+      <p class="muted">Use the account you registered with.</p>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required autofocus></div>
+        <div class="field"><label for="password">Password</label><div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" aria-label="Show password">Show</button></div></div>
+        <p class="small" style="margin:-6px 0 18px"><a href="{{ url_for('forgot') }}">Forgot password?</a></p>
+        <button class="btn btn-primary btn-block">Log in</button>
+      </form>
+      <p class="alt-link">New to Pdoctor? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Prediction{% endblock %}
+{% macro fld(f) %}
+{% set v = values.get(f.name, f.get('default', '')) %}
+<div class="field {{ 'has-error' if errors.get(f.name) }}">
+  {% if f.kind == 'range' %}
+    <label for="f-{{ f.name }}">{{ f.label }} <output class="range-val num" data-for="f-{{ f.name }}">{{ v }}</output></label>
+    <input id="f-{{ f.name }}" name="{{ f.name }}" type="range" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ v }}">
+    <span class="hint">{{ f.unit }}</span>
+  {% elif f.kind == 'select' %}
+    <label for="f-{{ f.name }}">{{ f.label }}</label>
+    <select id="f-{{ f.name }}" name="{{ f.name }}" required>
+      <option value="" {{ 'selected' if not v }} disabled>Choose...</option>
+      {% for o in f.options %}<option {{ 'selected' if o == v }}>{{ o }}</option>{% endfor %}
+    </select>
+  {% else %}
+    <label for="f-{{ f.name }}">{{ f.label }} <span class="hint">({{ f.unit }})</span></label>
+    <input id="f-{{ f.name }}" name="{{ f.name }}" type="number" inputmode="decimal" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ v }}" required>
+  {% endif %}
+  {% if errors.get(f.name) %}<div class="error-text" role="alert">{{ errors[f.name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+{% set F = {} %}{% for f in fields %}{% set _ = F.update({f.name: f}) %}{% endfor %}
+<section class="section"><div class="narrow" style="width:min(860px,100% - 32px)">
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Sleep assessment</h1>
+  <p class="lead">Fill in your details as accurately as you can. Not sure where to start? Load a sample profile.</p>
+  <div class="samples" style="margin-bottom:26px"><span class="muted small" style="font-weight:700">Sample profiles:</span>
+    <button type="button" class="chip" aria-pressed="false" data-sample='{"gender":"Male","age":35,"occupation":"Engineer","sleep_duration":7.5,"quality_of_sleep":8,"physical_activity":60,"stress_level":4,"bmi_category":"Normal","systolic":120,"diastolic":80,"heart_rate":68,"daily_steps":8000}'>Well-rested</button>
+    <button type="button" class="chip" aria-pressed="false" data-sample='{"gender":"Female","age":38,"occupation":"Teacher","sleep_duration":5.9,"quality_of_sleep":5,"physical_activity":35,"stress_level":8,"bmi_category":"Overweight","systolic":128,"diastolic":85,"heart_rate":78,"daily_steps":4500}'>Short sleep, high stress</button>
+    <button type="button" class="chip" aria-pressed="false" data-sample='{"gender":"Male","age":51,"occupation":"Nurse","sleep_duration":6.9,"quality_of_sleep":6,"physical_activity":45,"stress_level":6,"bmi_category":"Obese","systolic":142,"diastolic":92,"heart_rate":78,"daily_steps":4000}'>Raised blood pressure</button>
+  </div>
+  <form method="post" class="card" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset><legend>About you</legend><div class="form-grid">
+      {{ fld(F.gender) }}{{ fld(F.age) }}{{ fld(F.occupation) }}{{ fld(F.bmi_category) }}
+    </div></fieldset>
+    <fieldset><legend>Your sleep</legend><div class="form-grid">
+      {{ fld(F.sleep_duration) }}<div></div>{{ fld(F.quality_of_sleep) }}{{ fld(F.stress_level) }}
+    </div></fieldset>
+    <fieldset><legend>Body and activity</legend><div class="form-grid">
+      {{ fld(F.physical_activity) }}{{ fld(F.daily_steps) }}{{ fld(F.systolic) }}{{ fld(F.diastolic) }}{{ fld(F.heart_rate) }}
+    </div></fieldset>
+    <details class="adv" {{ 'open' if values.get('model') and values.get('model') != best_name }}>
+      <summary>Advanced options</summary>
+      <div class="field" style="margin-top:14px"><label for="f-model">Model</label>
+        <select id="f-model" name="model">{% for n in model_names %}<option value="{{ n }}" {{ 'selected' if (values.get('model') or best_name) == n }}>{{ n }}{{ ' (recommended)' if n == best_name }}</option>{% endfor %}</select>
+        <span class="hint">All models always vote; this picks the one whose result is headlined.</span></div>
+      <div class="field"><label for="f-note">Note <span class="hint">(optional, shown in your history)</span></label><input id="f-note" name="note" type="text" maxlength="80" value="{{ values.get('note','') }}" placeholder="e.g. After two weeks of earlier bedtimes"></div>
+    </details>
+    <div class="btn-row" style="margin-top:24px"><button class="btn btn-primary">Get my result</button><a class="btn btn-ghost" href="{{ url_for('predict') }}">Reset form</a></div>
+  </form>
+</div></section>
+{% endblock %}

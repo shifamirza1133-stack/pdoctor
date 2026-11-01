@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap" style="max-width:920px">
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Your profile</h1>
+  <div class="grid g2" style="align-items:start">
+    <div class="card"><h3>Account</h3>
+      <dl class="kv"><dt>Name</dt><dd>{{ user['full_name'] }}</dd><dt>Username</dt><dd>{{ user['username'] }}</dd><dt>Email</dt><dd>{{ user['email'] }}</dd><dt>Phone</dt><dd>{{ user['phone'] or 'Not provided' }}</dd><dt>Member since</dt><dd>{{ user['created_at'][:10] }}</dd><dt>Assessments</dt><dd>{{ count }}</dd></dl>
+    </div>
+    <div class="card"><h3>Change password</h3>
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label for="old">Current password</label><input id="old" name="old" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="new">New password</label><input id="new" name="new" type="password" autocomplete="new-password" required minlength="8"></div>
+        <div class="field"><label for="confirm">Confirm new password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+        <button class="btn btn-primary">Update password</button></form>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>API access</h3>
+    <p class="muted">Use the prediction API from your own scripts or apps. Send your token as a Bearer header.</p>
+    {% if user['api_token'] %}
+      <label for="tok">Your token</label><input id="tok" type="text" readonly value="{{ user['api_token'] }}" onclick="this.select()" style="font-family:ui-monospace,Menlo,monospace;font-size:.85rem">
+      <pre style="margin-top:16px">curl -X POST {{ request.host_url }}api/predict \
+  -H "Authorization: Bearer {{ user['api_token'][:8] }}..." \
+  -H "Content-Type: application/json" \
+  -d '{"gender":"Male","age":45,"occupation":"Nurse","sleep_duration":6.2,"quality_of_sleep":5,
+       "physical_activity":40,"stress_level":7,"bmi_category":"Obese","systolic":142,"diastolic":92,
+       "heart_rate":80,"daily_steps":4000}'</pre>
+      <div class="btn-row"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="token_new"><button class="btn btn-ghost btn-sm">Generate a new token</button></form>
+      <form method="post" data-confirm="Revoke this token? Apps using it will stop working."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="token_revoke"><button class="btn btn-danger btn-sm">Revoke token</button></form></div>
+    {% else %}
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="token_new"><button class="btn btn-dark">Create API token</button></form>
+    {% endif %}
+  </div>
+</div></section>
+{% endblock %}

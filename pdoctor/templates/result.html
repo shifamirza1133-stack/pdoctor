@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Your result{% endblock %}
+{% block content %}
+{% set info = insights.info %}
+<section class="section"><div class="wrap" style="max-width:980px">
+  <div class="outcome {{ info.tone }}">
+    <div class="conf"><b class="num">{{ '%.0f'|format(rec.confidence*100) }}%</b><span>model confidence</span></div>
+    <p class="small" style="margin:0 0 6px;opacity:.9">Assessment #{{ rec.id }} &middot; {{ rec.created_at[:16] }} UTC{% if rec.note %} &middot; {{ rec.note }}{% endif %}</p>
+    <h1>{{ info.title }}</h1>
+    <p>{{ info.summary }}</p>
+    <p class="stamp">{{ info.outcome }}</p>
+  </div>
+  <div class="btn-row" style="margin:18px 0 28px">
+    <a class="btn btn-dark" href="{{ url_for('report', pid=rec.id) }}" target="_blank" rel="noopener">Download PDF report</a>
+    <a class="btn btn-ghost" href="{{ url_for('predict', **{'from': rec.id}) }}">Edit and re-run</a>
+    <a class="btn btn-ghost" href="{{ url_for('predict') }}">New assessment</a>
+    <form method="post" action="{{ url_for('delete_prediction', pid=rec.id) }}" data-confirm="Delete this assessment? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger">Delete</button></form>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <h3>Likelihood of each outcome</h3>
+      {% for c, p in probs %}<div class="prob-row"><span>{{ c }}</span><div class="bar {{ c|replace(' ','-') }}"><i data-w="{{ p*100 }}%"></i></div><span class="num">{{ '%.0f%%'|format(p*100) }}</span></div>{% endfor %}
+      <p class="muted small" style="margin-top:14px">Headline model: <strong>{{ rec.model }}</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>Do the models agree?</h3>
+      <p><strong class="num">{{ agree }} of {{ total_models }}</strong> models chose <em>{{ rec.label }}</em>.</p>
+      <div class="table-wrap"><table><tbody>
+        {% for n, v in votes.items() %}<tr><td>{{ n }}</td><td>{% with label=v.label %}{% include "partials/badge.html" %}{% endwith %}</td><td class="r num">{{ '%.0f%%'|format(v.confidence*100) }}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>What influenced this result</h3>
+    <p class="muted small" style="max-width:70ch">Each bar shows how much the probability of <strong>{{ rec.label }}</strong> would change if that input were replaced by a typical value. Green pushes towards this result, amber pushes away from it.</p>
+    {% set mx = (why|map(attribute='effect')|map('abs')|max) or 0.01 %}
+    {% for w in why[:8] %}
+    <div class="why-row"><span><strong>{{ w.feature }}</strong></span>
+      <div class="why-track" title="{{ w.feature }}: {{ '%+.0f'|format(w.effect*100) }} percentage points"><i class="{{ 'pos' if w.effect >= 0 else 'neg' }}" style="width:{{ (w.effect|abs / mx * 50)|round(1) }}%"></i></div>
+      <span class="num muted small">{{ w.value }}</span></div>
+    {% endfor %}
+  </div>
+
+  <div class="grid g2" style="margin-top:20px;align-items:start">
+    <div class="card"><h3>Your health indicators</h3>
+      {% for f in insights.factors %}<div class="factor"><strong>{{ f.label }}</strong><span><span class="badge b-{{ f.status }}">{{ f.value }}</span></span><span class="muted small">{{ f.note }}</span></div>{% endfor %}
+    </div>
+    <div class="card"><h3>What you can do</h3><ul class="tips">{% for t in insights.tips %}<li>{{ t }}</li>{% endfor %}</ul></div>
+  </div>
+  <p class="muted small" style="margin-top:22px"><strong>Remember:</strong> {{ disclaimer }}</p>
+</div></section>
+{% endblock %}

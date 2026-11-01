@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-side">
+    <h2>Understand your sleep in a minute.</h2>
+    <p>A free account keeps your assessment history private and lets you download reports.</p>
+    <ul><li>Your data stays on this server</li><li>Passwords are stored hashed, never in plain text</li><li>Delete any assessment whenever you like</li></ul>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <h1>Create account</h1>
+      <p class="muted">All fields are required except phone.</p>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" value="{{ form.username }}" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}"><span class="hint">3-30 letters, numbers, dots, dashes or underscores</span></div>
+        <div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" type="text" value="{{ form.full_name }}" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone number <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" value="{{ form.phone }}" autocomplete="tel"></div>
+        <div class="field"><label for="password">Password</label><div class="pw"><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"><button type="button" aria-label="Show password">Show</button></div><span class="hint">At least 8 characters with a letter and a number</span></div>
+        <div class="field"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+        <button class="btn btn-primary btn-block">Create account</button>
+      </form>
+      <p class="alt-link">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reset password{% endblock %}
+{% block content %}
+<div class="auth-main" style="min-height:calc(100vh - 64px)"><div class="auth-card">
+  <h1>Forgot your password?</h1>
+  <p class="muted">Enter your account email and we will send you a link to choose a new one.</p>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autofocus autocomplete="email"></div>
+    <button class="btn btn-primary btn-block">Send reset link</button>
+  </form>
+  {% if link %}<div class="notice" style="margin-top:20px"><strong>Demo mode.</strong> No mail server is configured, so here is your link: <a href="{{ link }}">reset your password</a>. It is also saved in <code>instance/outbox.log</code>.</div>{% endif %}
+  <p class="alt-link"><a href="{{ url_for('login') }}">Back to log in</a></p>
+</div></div>
+{% endblock %}

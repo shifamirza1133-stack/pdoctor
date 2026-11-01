@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Graph{% endblock %}
+{% macro plot(file, caption) %}<figure class="plot"><img src="{{ url_for('static', filename='charts/' ~ file) }}" alt="{{ caption }}" loading="lazy"><figcaption>{{ caption }}</figcaption></figure>{% endmacro %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Model analytics</h1>
+  <p class="lead">How every model performed, how it was tuned, and what the data looks like. Trained {{ meta.trained_at }} on {{ meta.dataset.train_rows }} records, tested on {{ meta.dataset.test_rows }} unseen ones.</p>
+  {% include "partials/data_note.html" %}
+  <div class="tabs" role="tablist" aria-label="Analytics sections" style="margin-top:24px">
+    <button class="tab" role="tab" id="t-over" aria-controls="p-over">Model comparison</button>
+    <button class="tab" role="tab" id="t-detail" aria-controls="p-detail">Model details</button>
+    <button class="tab" role="tab" id="t-tune" aria-controls="p-tune">Tuning</button>
+    <button class="tab" role="tab" id="t-feat" aria-controls="p-feat">Features</button>
+    <button class="tab" role="tab" id="t-data" aria-controls="p-data">Dataset</button>
+  </div>
+
+  <div class="panel" id="p-over" role="tabpanel" aria-labelledby="t-over">
+    <div class="card"><h3>Test-set scores</h3><div class="chart-box"><canvas id="cmpChart" role="img" aria-label="Grouped bar chart of accuracy, precision, recall and F1 for each model"></canvas></div></div>
+    <div class="card" style="margin-top:20px"><h3>All metrics</h3><p class="muted small">Click a column heading to sort. Precision, recall and F1 are weighted by class size; sensitivity and specificity are averaged across the three classes. CV = repeated 5-fold cross-validation on the training split.</p>
+      <div class="table-wrap"><table data-sortable><thead><tr>
+        <th><button>Model</button></th><th class="r"><button>Accuracy</button></th><th class="r"><button>Precision</button></th><th class="r"><button>Recall</button></th><th class="r"><button>F1</button></th><th class="r"><button>AUC</button></th><th class="r"><button>Sensitivity</button></th><th class="r"><button>Specificity</button></th><th class="r"><button>CV F1</button></th></tr></thead><tbody>
+        {% for n, m in meta.models.items() %}<tr class="{{ 'best' if n == meta.best }}"><td>{{ n }}{% if n == meta.best %} <span class="badge b-None">in use</span>{% endif %}{% if n == meta.proposed %} <span class="badge b-Insomnia">proposed in paper</span>{% endif %}</td>
+          <td class="r num">{{ '%.3f'|format(m.accuracy) }}</td><td class="r num">{{ '%.3f'|format(m.precision) }}</td><td class="r num">{{ '%.3f'|format(m.recall) }}</td><td class="r num">{{ '%.3f'|format(m.f1) }}</td><td class="r num">{{ '%.3f'|format(m.auc) }}</td><td class="r num">{{ '%.3f'|format(m.sensitivity) }}</td><td class="r num">{{ '%.3f'|format(m.specificity) }}</td><td class="r num" data-v="{{ m.cv_mean }}">{{ '%.3f'|format(m.cv_mean) }} &plusmn; {{ '%.3f'|format(m.cv_std) }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:12px">The model in use is the one with the best cross-validated F1 on the training split, so the test set never influences the choice.</p>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">{{ plot('roc_curves.png', 'ROC curves for the model in use, one curve per class (one-vs-rest).') }}</div>
+      <div class="card">{{ plot('cross_validation.png', 'Cross-validated F1 for each model. Whiskers show the spread across folds.') }}</div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-detail" role="tabpanel" aria-labelledby="t-detail" hidden>
+    <div class="card">
+      <div class="field" style="max-width:320px"><label for="modelPick">Choose a model</label><select id="modelPick">{% for n in meta.models %}<option {{ 'selected' if n == meta.best }}>{{ n }}</option>{% endfor %}</select></div>
+      <div class="grid g2" style="align-items:start">
+        <div><h4>Confusion matrix</h4><p class="muted small">Rows are the true class, columns the predicted class.</p><div id="cm"></div></div>
+        <div><h4>Per-class results</h4><div class="table-wrap"><table id="pcTable"></table></div>
+          <h4 style="margin-top:20px">Summary</h4><dl class="kv" id="mSummary"></dl></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">{{ plot('confusion_matrices.png', 'Confusion matrices for every model on the held-out test set.') }}</div>
+  </div>
+
+  <div class="panel" id="p-tune" role="tabpanel" aria-labelledby="t-tune" hidden>
+    <div class="card"><h3>Three ways to set hyper-parameters</h3>
+      <p>Each model was trained with its default settings, with a grid search, and with a <strong>genetic algorithm</strong> as proposed in the reference paper (Alshammari, IEEE Access, 2024). The genetic algorithm starts with {{ meta.ga_settings.population }} random settings, keeps the best {{ (meta.ga_settings.elite_fraction*100)|int }}%, breeds the rest by crossover (rate {{ meta.ga_settings.crossover_rate }}) and mutation, and repeats for {{ meta.ga_settings.generations }} generations. Fitness is {{ meta.ga_settings.fitness }}. The strategy with the best cross-validation score is kept.</p>
+      <div class="table-wrap"><table><thead><tr><th>Model</th><th class="r">Defaults</th><th class="r">Grid search</th><th class="r">Genetic algorithm</th><th>Chosen</th><th>Chosen settings</th><th class="r">Paired t-test (p)</th></tr></thead><tbody>
+      {% for n, m in meta.models.items() if m.tuning %}<tr><td>{{ n }}</td><td class="r num">{{ '%.3f'|format(m.tuning.baseline.cv) }}</td><td class="r num">{{ '%.3f'|format(m.tuning.grid.cv) }}</td><td class="r num">{{ '%.3f'|format(m.tuning.ga.cv) }}</td><td><span class="badge b-None">{{ {'baseline':'defaults','grid':'grid search','ga':'genetic algorithm'}[m.strategy] }}</span></td><td class="small"><code>{{ m.params|tojson }}</code></td><td class="r num">{{ ('%.3f'|format(m.ttest_vs_default.p)) if m.ttest_vs_default else 'n/a' }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:10px">Scores are 3-fold cross-validated F1 inside the training split. A p-value above 0.05 means the improvement over defaults could be chance.</p>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">{{ plot('tuning_comparison.png', 'Cross-validated F1 for defaults, grid search and the genetic algorithm.') }}</div>
+      <div class="card">{{ plot('ga_convergence.png', 'Best fitness found in each generation of the genetic algorithm.') }}</div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-feat" role="tabpanel" aria-labelledby="t-feat" hidden>
+    <div class="card"><h3>Feature selection</h3>
+      <p>Recursive feature elimination ranked the {{ meta.feature_selection.ranking|length }} inputs. The smallest set scoring within one standard error of the best was kept: <strong>{{ meta.features_used|length }} features</strong>{% if meta.features_dropped %}. Dropped: {{ meta.features_dropped|join(', ') }}{% endif %}.</p>
+      {{ plot('feature_selection.png', 'Left: Random Forest importance with kept features in green. Right: cross-validated F1 as features are added.') }}</div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">{{ plot('feature_importance.png', 'Permutation importance on the test set: how much F1 falls when one input is shuffled.') }}</div>
+      <div class="card">{{ plot('correlation.png', 'Correlation between inputs and the encoded sleep-disorder label.') }}</div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+    <div class="grid g3">
+      <div class="card stat"><b class="num">{{ meta.dataset.rows_raw }}</b><span>Rows in the file</span></div>
+      <div class="card stat"><b class="num">{{ meta.dataset.duplicates_removed }}</b><span>Duplicates removed</span></div>
+      <div class="card stat"><b class="num">{{ meta.dataset.missing_values }}</b><span>Missing values filled</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <div class="card"><h3>Outcome distribution</h3><div class="chart-box sm"><canvas id="classChart" role="img" aria-label="Number of people per sleep-disorder class"></canvas></div></div>
+      <div class="card"><h3>Explore a feature</h3>
+        <div class="field" style="max-width:300px"><label for="histPick">Feature</label><select id="histPick"></select></div>
+        <div class="chart-box sm"><canvas id="histChart" role="img" aria-label="Histogram of the chosen feature split by outcome"></canvas></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <div class="card"><h3>Outcome by occupation</h3><div class="chart-box"><canvas id="occChart" role="img" aria-label="Stacked bars of outcome counts per occupation"></canvas></div></div>
+      <div class="card">{{ plot('lifestyle_boxplots.png', 'Sleep duration and stress level for each outcome.') }}</div>
+    </div>
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+<script type="application/json" id="meta-data">{{ {'models': meta.models, 'profile': meta.profile, 'classes': meta.classes, 'counts': meta.dataset.class_counts}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

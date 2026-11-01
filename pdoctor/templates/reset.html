@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Choose a new password{% endblock %}
+{% block content %}
+<div class="auth-main" style="min-height:calc(100vh - 64px)"><div class="auth-card">
+  <h1>Choose a new password</h1>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="password">New password</label><div class="pw"><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" autofocus><button type="button">Show</button></div><span class="hint">At least 8 characters with a letter and a number</span></div>
+    <div class="field"><label for="confirm">Confirm new password</label><input id="confirm" name="confirm" type="password" required autocomplete="new-password"></div>
+    <button class="btn btn-primary btn-block">Save new password</button>
+  </form>
+</div></div>
+{% endblock %}

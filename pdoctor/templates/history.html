@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+    <div><h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0">History</h1><p class="muted" style="margin:6px 0 0">Every assessment you have saved. Only you can see these.</p></div>
+    <div class="btn-row"><a class="btn btn-ghost" href="{{ url_for('export_csv') }}">Export CSV</a><a class="btn btn-primary" href="{{ url_for('predict') }}">New assessment</a></div>
+  </div>
+  <div class="samples" style="margin-bottom:16px" role="group" aria-label="Filter by outcome">
+    <a class="chip {{ 'on' if not flt }}" href="{{ url_for('history') }}">All</a>
+    {% for c in classes %}<a class="chip {{ 'on' if flt == c }}" href="{{ url_for('history', label=c) }}">{{ c }}</a>{% endfor %}
+  </div>
+  <div class="card" style="padding:8px 8px 4px">
+  {% if rows %}<div class="table-wrap"><table data-sortable><thead><tr>
+    <th><button>Date</button></th><th><button>Outcome</button></th><th class="r"><button>Confidence</button></th><th>Model</th><th>Note</th><th></th></tr></thead><tbody>
+    {% for r in rows %}<tr><td class="num" data-v="{{ r.id }}">{{ r.created_at[:16] }}</td><td>{% with label=r.label %}{% include "partials/badge.html" %}{% endwith %}</td><td class="r num" data-v="{{ r.confidence }}">{{ '%.0f%%'|format(r.confidence*100) }}</td><td class="small">{{ r.model }}</td><td class="small muted">{{ r.note or '' }}</td>
+      <td class="r" style="white-space:nowrap"><a href="{{ url_for('result', pid=r.id) }}">View</a> &nbsp; <a href="{{ url_for('report', pid=r.id) }}" target="_blank" rel="noopener">PDF</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><h3>{{ 'No assessments match this filter' if flt else 'Nothing here yet' }}</h3><p style="margin-inline:auto">{{ 'Try another filter.' if flt else 'Complete an assessment and it will be saved here.' }}</p><a class="btn btn-primary btn-sm" href="{{ url_for('predict') }}">Start an assessment</a></div>{% endif %}
+  </div>
+</div></section>
+{% endblock %}

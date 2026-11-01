@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="section"><div class="narrow" style="width:min(900px,100% - 32px)">
+  <h1>About Pdoctor</h1>
+  <p class="lead">Pdoctor classifies sleep disorders from lifestyle and health data. It is a machine-learning decision-support demo, built to show how several algorithms compare on the same problem.</p>
+  <div class="notice" style="margin:20px 0"><strong>Important.</strong> {{ disclaimer }}</div>
+
+  <h2 style="margin-top:2em">The problem</h2>
+  <p>Sleep disorders are common and often go undiagnosed. The standard test, polysomnography, is slow and expensive. Everyday measures such as sleep length, stress, blood pressure and activity already carry a useful signal, and Pdoctor shows how well a model can read it.</p>
+
+  <h2 style="margin-top:1.6em">How it was built</h2>
+  <ol class="tips">
+    <li><strong>Data.</strong> The Sleep Health and Lifestyle dataset: 13 columns per person, with the outcome being <em>None</em>, <em>Insomnia</em> or <em>Sleep Apnea</em>.</li>
+    <li><strong>Cleaning.</strong> Missing values are filled (median for numbers, most common value for categories), duplicates are removed, blood pressure is split into systolic and diastolic, and category spellings are unified.</li>
+    <li><strong>Encoding and scaling.</strong> Gender and BMI category are label-encoded in a meaningful order, occupation is one-hot encoded, and numbers are standardised. This happens inside each model pipeline, so no information leaks from the test set.</li>
+    <li><strong>Feature selection.</strong> Recursive feature elimination with a Random Forest keeps the smallest set of inputs that scores as well as the best.</li>
+    <li><strong>Models.</strong> Support Vector Machine, K-Nearest Neighbours, Decision Tree, Random Forest and an ANN (multi-layer perceptron), plus a <strong>Voting Classifier</strong> combining a Decision Tree with a bagged Random Forest, and an ensemble of all five.</li>
+    <li><strong>Tuning.</strong> Defaults, grid search and a hand-written genetic algorithm are compared with cross-validation, and the best is kept.</li>
+    <li><strong>Evaluation.</strong> An 80/20 stratified split. Accuracy, precision, recall, F1, AUC, sensitivity and specificity are reported, plus confusion matrices, ROC curves and repeated cross-validation.</li>
+  </ol>
+
+  <h2 style="margin-top:1.6em">Inputs the model uses</h2>
+  <div class="table-wrap card flat" style="padding:0"><table><thead><tr><th>Input</th><th>Allowed values</th></tr></thead><tbody>
+    {% for f in fields %}<tr><td>{{ f.label }}</td><td class="small">{% if f.kind == 'select' %}{{ f.options|join(', ') }}{% else %}{{ f.min }} to {{ f.max }} {{ f.unit.split(' (')[0] if f.kind != 'range' else '' }}{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+
+  <h2 style="margin-top:1.6em">Limits to keep in mind</h2>
+  <ul class="tips"><li>The dataset is small (a few hundred people), so results will not generalise to every population.</li>
+    <li>Self-reported values such as sleep quality and stress are subjective.</li>
+    <li>The tool sees patterns, not causes, and cannot examine you. Only a clinician can diagnose a sleep disorder.</li></ul>
+
+  <h2 style="margin-top:1.6em">Developer API</h2>
+  <p>Create a token on your <a href="{{ url_for('profile') if user else url_for('login') }}">profile</a>, then call:</p>
+  <pre>POST /api/predict      JSON body with the 12 inputs   -> prediction, confidence, probabilities, votes
+GET  /api/metrics      model scores
+GET  /health           service status (no authentication)</pre>
+
+  <h2 style="margin-top:1.6em">Reference</h2>
+  <p class="small muted">Alshammari, T. S. (2024). Applying machine learning algorithms for the classification of sleep disorders. <em>IEEE Access</em>, 12, 36110-36121. doi:10.1109/ACCESS.2024.3374408</p>
+</div></section>
+{% endblock %}
